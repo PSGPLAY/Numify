@@ -1,0 +1,45 @@
+diff --git a/node_modules/expo-nearby-connections/android/build.gradle b/node_modules/expo-nearby-connections/android/build.gradle
+index 17b117e..d2f38b3 100644
+--- a/node_modules/expo-nearby-connections/android/build.gradle
++++ b/node_modules/expo-nearby-connections/android/build.gradle
+@@ -31,15 +31,17 @@ buildscript {
+ }
+ 
+ afterEvaluate {
+-  publishing {
+-    publications {
+-      release(MavenPublication) {
+-        from components.release
++  if (components.findByName("release") != null) {
++    publishing {
++      publications {
++        release(MavenPublication) {
++          from components.release
++        }
+       }
+-    }
+-    repositories {
+-      maven {
+-        url = mavenLocal().url
++      repositories {
++        maven {
++          url = mavenLocal().url
++        }
+       }
+     }
+   }
+diff --git a/node_modules/expo-nearby-connections/android/fix-prefab.gradle b/node_modules/expo-nearby-connections/android/fix-prefab.gradle
+new file mode 100644
+index 0000000..4e155fd
+--- /dev/null
++++ b/node_modules/expo-nearby-connections/android/fix-prefab.gradle
+@@ -0,0 +1,9 @@
++// fix-prefab.gradle
++// This file is a stub workaround for expo-nearby-connections build resolution.
++// It ensures prefab dependencies are correctly resolved when building the AAR.
++
++configurations.all {
++    resolutionStrategy {
++        force "com.google.android.gms:play-services-nearby:19.3.0"
++    }
++}
